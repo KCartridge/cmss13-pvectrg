@@ -1,8 +1,8 @@
-// XM99A, The quintesential phased plasma rifle in the 40 watt range
+// XM99A, The quintesential phased plasma rifle in the 40 watt range (misc.dm)
 
 /obj/item/weapon/gun/XM99
 	name = "\improper XM99A phased plasma pulse rifle"
-	desc = "An experimental directed energy weapon system designed by Armat, the XM99A is a long-range prototype rifle that fires super-heated blasts of plasma."
+	desc = "An experimental directed energy weapon system designed by Armat, the XM99A is a long-range prototype rifle that fires super-heated blasts of plasma which releases tremendous thermal and kinetic energy at the point of impact. Beware of friendly forces near targets. Features a trigger cut-off system to minimize friendly fire incidents."
 	icon = 'modular_pve/icons/obj/items/weapons/guns/guns_by_faction/USCM/uscm.dmi'
 	icon_state = "xm99a"
 	item_state = "xm99a"
@@ -16,7 +16,7 @@
 	flags_equip_slot = SLOT_BACK|SLOT_SUIT_STORE
 	unacidable = TRUE
 	map_specific_decoration = TRUE
-	indestructible = 1
+	indestructible = TRUE
 	fire_sound = 'modular_pve/sound/weapons/gun_xm99.ogg'
 	reload_sound = 'sound/weapons/handling/nsg23_reload.ogg'
 	unload_sound = 'sound/weapons/handling/nsg23_unload.ogg'
@@ -122,7 +122,7 @@
 
 /obj/item/weapon/gun/XM99/set_gun_config_values()
 	..()
-	set_fire_delay(FIRE_DELAY_TIER_VULTURE)
+	set_fire_delay(FIRE_DELAY_TIER_SNIPER)
 	set_burst_amount(BURST_AMOUNT_TIER_1)
 	accuracy_mult = BASE_ACCURACY_MULT * 3 //you HAVE to be able to hit
 	scatter = SCATTER_AMOUNT_TIER_8
@@ -133,8 +133,10 @@
 	. = ..()
 	LAZYADD(traits_to_give, list(
 		BULLET_TRAIT_ENTRY_ID("vehicles", /datum/element/bullet_trait_damage_boost, 75, GLOB.damage_boost_vehicles),
+		BULLET_TRAIT_ENTRY(/datum/element/bullet_trait_iff)
 	))
 
+	AddComponent(/datum/component/iff_fire_prevention)
 
 /obj/item/weapon/gun/XM99/handle_fire(atom/target, mob/living/user, params, reflex = FALSE, dual_wield, check_for_attachment_fire, akimbo, fired_by_akimbo)
 
@@ -148,7 +150,7 @@
 	animate(plasma_beam.visuals, alpha = 255, time = 0.7 SECONDS, color = COLOR_PURPLE, luminosity = 3 , easing = SINE_EASING|EASE_OUT)
 	. = ..()
 
-// XM99 power/fuel cells
+// XM99 power/fuel cells (specialist.dm)
 
 /obj/item/ammo_magazine/plasma
 	name = "\improper XM99A1 battery drum"
@@ -157,7 +159,7 @@
 	icon_state = "xm99a_cell"
 	w_class = SIZE_MEDIUM
 	flags_magazine = NO_FLAGS //It's a battery, can't yank bullets or shells outa this
-	max_rounds = 4
+	max_rounds = 8
 	default_ammo = /datum/ammo/energy/plasma
 	gun_type = /obj/item/weapon/gun/XM99
 
@@ -166,10 +168,10 @@
 	name = "\improper XM99A1 lithium battery drum"
 	desc = "A hybrid battery cell and LiTe-pellet magazine designed to fit the XM99A series of phased plasma pulse rifles. Do not puncture, put in a microwave, submerge in water or look at funny. Highly volatile."
 	icon_state = "xm99a_lcell"
-	max_rounds = 2
+	max_rounds = 4
 	default_ammo = /datum/ammo/energy/plasma/heavy
 
-// The Guncase
+// The Guncase (guncases.dm)
 
 /obj/item/storage/box/guncase/heavy/XM99
 	name = "\improper XM99A plasma rifle case"
@@ -199,7 +201,7 @@
 
 
 
-//Ammunition Effect
+//Ammunition Effect (energy.dm)
 
 /datum/ammo/energy/plasma
 	name = "plasma bolt"
@@ -224,13 +226,13 @@
 	. = ..()
 	LAZYADD(traits_to_give, list(
 		BULLET_TRAIT_ENTRY(/datum/element/bullet_trait_incendiary, /datum/reagent/napalm/deathsquad),
-		BULLET_TRAIT_ENTRY(/datum/element/bullet_trait_penetrating/weak)
+		BULLET_TRAIT_ENTRY(/datum/element/bullet_trait_penetrating/heavy)
 	))
 
 /datum/ammo/energy/plasma/on_hit_mob(mob/M,obj/projectile/P)
 	if(M.mob_size >= MOB_SIZE_BIG)
 		var/mob/living/L = M
-		L.apply_armoured_damage(damage*1.6, ARMOR_ENERGY, BURN, null, penetration)
+		L.apply_armoured_damage(damage*2.2, ARMOR_ENERGY, BURN, null, penetration)
 	burst(get_turf(M),P,damage_type, 1 , 5)
 	new /obj/effect/overlay/temp/plasma_impact(M)
 
