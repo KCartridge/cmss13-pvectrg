@@ -3,11 +3,11 @@
 /obj/item/weapon/gun/XM99
 	name = "\improper XM99A phased plasma pulse rifle"
 	desc = "An experimental directed energy weapon system designed by Armat, the XM99A is a long-range prototype rifle that fires super-heated blasts of plasma."
-	icon = '/modular_pve/icons/obj/items/weapons/guns/guns_by_faction/USCM/uscm.dmi'
+	icon = 'modular_pve/icons/obj/items/weapons/guns/guns_by_faction/USCM/uscm.dmi'
 	icon_state = "xm99a"
 	item_state = "xm99a"
 
- /// FIGURE OUT VERSIONS BY MAP TYPE
+ /// FIGURE OUT VERSIONS BY MAP TYPE ///
 
 	muzzleflash_iconstate  = "muzzle_flash_blue"
 	muzzle_flash_color = COLOR_PURPLE
@@ -280,3 +280,4 @@
 /datum/ammo/energy/plasma/heavy/on_hit_turf(turf/T,obj/projectile/P)
 	. = ..()
 	cell_explosion(get_turf(T), 60, 60, EXPLOSION_FALLOFF_SHAPE_EXPONENTIAL, null, P.weapon_cause_data)
+
