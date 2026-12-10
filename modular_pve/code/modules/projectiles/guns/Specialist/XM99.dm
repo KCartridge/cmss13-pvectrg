@@ -3,7 +3,7 @@
 /obj/item/weapon/gun/XM99
 	name = "\improper XM99A phased plasma pulse rifle"
 	desc = "An experimental directed energy weapon system designed by Armat, the XM99A is a long-range prototype rifle that fires super-heated blasts of plasma which releases tremendous thermal and kinetic energy at the point of impact. Beware of friendly forces near targets. Features a trigger cut-off system to minimize friendly fire incidents."
-	icon = 'modular_pve/icons/obj/items/weapons/guns/guns_by_faction/USCM/uscm.dmi'
+	icon = 'modular_pve/icons/obj/items/weapons/guns/guns_by_faction/uscm.dmi'
 	icon_state = "xm99a"
 	item_state = "xm99a"
 
